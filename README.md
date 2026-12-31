@@ -1,16 +1,39 @@
-# React + Vite
+# Authentication System – React.js
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Developed a responsive authentication frontend using React.js to provide user registration, login, forgot password, and reset password functionalities. The application communicates with backend REST APIs to manage user authentication and password management. It also provides form validation, user-friendly notifications, and a secure authentication flow.
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React.js
+- Axios
+- React Router DOM
+- Formik
+- Yup
+- React Toastify
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **User Registration:** Allows new users to create an account by providing their details.
+- **User Login:** Allows registered users to log in using their email and password.
+- **Forgot Password:** Allows users to request a password reset using their registered email address.
+- **Reset Password:** Allows users to create a new password using the password reset link.
+- **Form Validation:** Validates user input using Formik and Yup.
+- **API Integration:** Communicates with backend REST APIs using Axios.
+- **Protected Routes:** Restricts access to authenticated pages.
+- **JWT Authentication:** Handles user authentication using JWT tokens.
+- **Notifications:** Displays success and error messages using React Toastify.
+- **Responsive Design:** Provides a user-friendly interface across different screen sizes.
+
+## Pages
+
+- Register Page
+- Login Page
+- Forgot Password Page
+- Reset Password Page
+- Home Page
+
+## 👨‍💻 Connect With Me
+
+🔗 [Dhivakar R](https://www.linkedin.com/in/dhivakar--r/)
