@@ -9,11 +9,15 @@
 
 }
 
+body{
+  background:linear-gradient(90deg , #E3F2FD , #90CAF9);
+}
+
 .container{
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: aqua;
+  background:linear-gradient(90deg , #4688BD , #304B8E);
   padding: 8px ;
   height: 70px;
 }
@@ -25,6 +29,11 @@
   align-items: center;
 }
 
+.nav-left h2{
+  color:#FFE7F0;
+  
+}
+
 .nav-right{
   display: flex;
   justify-content: center;
@@ -34,11 +43,12 @@
 .nav-right button{
   padding: 10px 16px;
   border-radius: 5px;
-  background-color: dodgerblue;
-  color: white;
+  background-color: hsl(191, 71%, 45%);
+  color: #F0EFE0;
   font-weight: bold;
   border: none;
   cursor: pointer;
+  transition: 0.3s ease;
 }
 
 .register-container{
@@ -47,7 +57,11 @@
   align-items: center;
   height: 100vh;
 }
-
+.login-route{
+  color: #cd1714;
+  font-weight: bold;
+  cursor: pointer;
+}
 .register-container form {
   display: flex;
   flex-direction: column;
@@ -58,7 +72,12 @@
   gap: 10px;
   padding: 25px 15px;
   border-radius: 10px;
+  background:linear-gradient(65deg , #83D7EA , #4688BD)
 
+}
+
+form h1{
+  color: #fbfbfc;
 }
 .field{
   display: flex;
@@ -67,6 +86,9 @@
   width: 100%;
   
   
+}
+.field label{
+  font-weight:bold;
 }
 .field input{
   padding: 8px 16px;
@@ -77,19 +99,34 @@
 
 .field button{
   padding: 8px 16px;
-  background-color: dodgerblue;
+  background:linear-gradient(65deg , #118AB2 , #90CAF9);
   color: white;
   font-weight: bold;
  border-radius: 5px;
  border: none;
   width: 100%;
   cursor: pointer;
+  font-size:16px;
+  transition: 0.3s ease;
 }
 .error{
   color: red;
+  font-weight: 500;
 }
 .error-btn{
   color: red;
   cursor: pointer;
+  font-weight: 500;
 }
 
+.nav-right button:hover{
+  transform:scale(1.2)
+}
+.field button:hover{
+  transform:scaleY(1.2)
+  
+}
+.field input:focus{
+  outline: none;
+  border: 2px solid #118AB2;
+}

@@ -83,7 +83,7 @@ const Login = ({setisLoading}) => {
                }
             </div>
 
-            <p className="error-btn" onClick={handleclick}>forgotpassword</p>
+            <p className="error-btn" onClick={handleclick}>forgotpassword?</p>
         </form>
 
     </div>

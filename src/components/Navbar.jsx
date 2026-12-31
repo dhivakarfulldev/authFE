@@ -13,7 +13,7 @@ const Navbar = ({ isLoading , setisLoading }) => {
     <div className="container">
       <div className="nav">
         <div className="nav-left">
-          <h2>demo</h2>
+          <h2>Auth</h2>
         </div>
         <div className="nav-right">
           {isLoading ? (
