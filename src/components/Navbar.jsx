@@ -1,14 +1,12 @@
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 
-const Navbar = ({ isLoading , setisLoading }) => {
-    const handleLogout = () => {
-        localStorage.removeItem("isLoading");
-        setisLoading(false);
-        toast.success("Logout Successfully");
-        
-        
-    }
+const Navbar = ({ isLoggedIn, setisLoggedIn }) => {
+  const handleLogout = () => {
+    localStorage.removeItem("isLoggedIn");
+    setisLoggedIn(false);
+    toast.success("Logout Successfully");
+  };
   return (
     <div className="container">
       <div className="nav">
@@ -16,9 +14,9 @@ const Navbar = ({ isLoading , setisLoading }) => {
           <h2>Auth</h2>
         </div>
         <div className="nav-right">
-          {isLoading ? (
+          {isLoggedIn ? (
             <>
-              <button>Profile</button>
+              <Link to="/profile"><button>Profile</button></Link>
               <button onClick={handleLogout}>Logout</button>
             </>
           ) : (

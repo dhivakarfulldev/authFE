@@ -1,11 +1,10 @@
 import Navbar from "./Navbar";
 
-
-const Home = ({isLoading , setisLoading}) => {
+const Home = ({ isLoggedIn, setisLoggedIn }) => {
   return (
-   <>
-   <Navbar isLoading={isLoading} setisLoading={setisLoading}/>
-   </>
+    <>
+      <Navbar isLoggedIn={isLoggedIn} setisLoggedIn={setisLoggedIn} />
+    </>
   );
 };
 

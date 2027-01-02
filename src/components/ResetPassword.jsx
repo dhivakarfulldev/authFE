@@ -6,19 +6,16 @@ import { toast } from "react-toastify";
 import * as Yup from "yup";
 
 const ResetPassword = () => {
-
-    const[isload , setisload] = useState(false);
+  const [isload, setisload] = useState(false);
   const { token } = useParams();
 
   const navigate = useNavigate();
 
-  const [isloading, setisloading] = useState(true);
+  const [isLoggedIn, setisLoggedIn] = useState(true);
   const [istoken, setistoken] = useState(false);
 
   useEffect(() => {
     const verifyToken = async () => {
-     
-
       try {
         await axios.get("/verify-token", {
           headers: {
@@ -32,7 +29,7 @@ const ResetPassword = () => {
         );
         setistoken(false);
       } finally {
-        setisloading(false)
+        setisLoggedIn(false);
       }
     };
     verifyToken();
@@ -50,35 +47,37 @@ const ResetPassword = () => {
         .required("confirm password is required")
         .oneOf([Yup.ref("newpassword")], "password must match"),
     }),
-    onSubmit: async(values) => {
+    onSubmit: async (values) => {
       try {
         setisload(true);
-        const response = await axios.put("/change-password" , {
-            newpassword:values.newpassword
-        },
-    {
-        headers:{
-            Authorization:`Bearer ${token}`
-        }
-    });
-    toast.success(response.data.message);
-    formik.resetForm();
-    navigate("/login")
+        const response = await axios.put(
+          "/change-password",
+          {
+            newpassword: values.newpassword,
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
+        );
+        toast.success(response.data.message);
+        formik.resetForm();
+        navigate("/login");
       } catch (error) {
-        toast.error(error.response?.data?.message || "Password Change failed")
-      }
-      finally{
-        setisload(false)
+        toast.error(error.response?.data?.message || "Password Change failed");
+      } finally {
+        setisload(false);
       }
     },
   });
 
-  if (isloading) {
+  if (isLoggedIn) {
     return (
       <div className="register-container">
         <form action="">
-           <h2>Please wait...</h2>
-          
+          <h2>Please wait...</h2>
+
           <p>Verifying reset password link .......</p>
         </form>
       </div>
@@ -118,9 +117,11 @@ const ResetPassword = () => {
           ) : null}
         </div>
         <div className="field">
-          {
-            isload ? <button>Loading....</button>:<button type="submit">change Password</button>
-          }
+          {isload ? (
+            <button>Loading....</button>
+          ) : (
+            <button type="submit">change Password</button>
+          )}
         </div>
       </form>
     </div>
